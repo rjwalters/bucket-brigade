@@ -1,3 +1,8 @@
+# Loom-managed directories are vendored install output (see .loom/CLAUDE.md).
+# They must stay byte-identical to the Loom release, so no hook rewrites or
+# lints them. Loom's own repository runs its checks on these files.
+exclude: ^(\.loom|\.agents|\.claude)/
+
 repos:
   # Python formatting and linting
   - repo: https://github.com/charliermarsh/ruff-pre-commit

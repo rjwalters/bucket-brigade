@@ -206,10 +206,89 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
-.loom/state.json
+# >>> loom-managed (do not edit) >>>
+# Loom runtime state (don't commit these)
+.loom-in-use
+.loom-checkpoint
+.loom-managed
+.loom-cargo-target-dir
+.no-changes-needed
+.snapshots/
+.loom/.daemon.pid
+.loom/.daemon.log
+.loom/daemon.sock
+.loom/daemon-loop.pid
+.loom/daemon-metrics.json
+.loom/loom-source-path
+.loom/spawn-loop-state.json
+.loom/spawn-loop.pid
+.loom/stop-spawn-loop
+.loom/issue-failures.json
+.loom/interventions/
 .loom/worktrees/
+.loom/worktrees-local/
+.claude/worktrees/
+.loom/state.json
+.loom/mcp-command.json
+.loom/activity.db
+.loom/claims/
+.loom/locks/
+.loom/signals/
+.loom/status/
+.loom/retry-state/
+.loom/exit-codes/
+.loom/sweep-checkpoint/
+.loom/private-jobs/
+.loom/sweep-run/
+.loom/targets/
+.loom/target*/
+.cargo-target*/
+.loom-target/
+/target-*/
+.loom/state/*
+!.loom/state/detect-unlabeled-epics-dismissed
+.loom/stats/
+.loom/diagnostics/
+.loom/guide-docs-state.json
+.loom/metrics_state.json
+.loom/manifest.json
+.loom/stuck-config.json
+.loom/metrics/
+.loom/usage-cache.json
+.loom/claude-config/
+.loom/claude-config.*/
+.loom/claude-config-*/
+.loom/native-tools/
+.loom/tokens/
+.loom/tokens.*/
+.loom/tokens-*/
+.loom/accounts.env
+.loom/accounts.env.*
+.loom/accounts.env-*
+.loom/api-keys/
+.loom/api-keys.*/
+.loom/api-keys-*/
+.loom/account-health.json
+.loom/account-health.lock
+.loom/account-ranking.codex
+.loom/codex-quota-releases.json
+.loom/CANARY
 .loom/*.log
 .loom/*.sock
+.loom/*.tmp
+.loom/*.bak
+.loom/.install.lock
+.loom/logs/
+.loom/.resync-in-progress
+.loom/.*-*-started
+.loom/gh-config/
+.loom/gh-config.*/
+.loom/gh-config-*/
+.loom/gh-config-by-owner/
+.loom/gh-config-by-owner.*/
+.loom/gh-config-by-owner-*/
+/.loom-local/
+# <<< loom-managed <<<
 
 # Node.js
 node_modules/
@@ -260,37 +339,12 @@ experiments/hyperparameter_tuning/
 # If repository size becomes an issue, consider:
 # experiments/scenarios/*/evolved*/evolution_trace.json
 # (But this reduces research transparency)
-.loom-in-use
-.loom-checkpoint
-.loom/.daemon.pid
-.loom/.daemon.log
-.loom/daemon.sock
 .loom/daemon-state.json
-.loom/daemon-loop.pid
-.loom/daemon-metrics.json
-.loom/loom-source-path
 .loom/[0-9][0-9]-daemon-state.json
 .loom/stuck-history.json
 .loom/alerts.json
-.loom/issue-failures.json
 .loom/health-metrics.json
-.loom/interventions/
-.loom/mcp-command.json
-.loom/activity.db
-.loom/claims/
-.loom/signals/
-.loom/status/
 .loom/progress/
-.loom/retry-state/
-.loom/diagnostics/
-.loom/guide-docs-state.json
-.loom/metrics_state.json
-.loom/manifest.json
-.loom/stuck-config.json
-.loom/metrics/
-.loom/usage-cache.json
-.loom/claude-config/
-.loom/logs/
 
 # PPO policy checkpoints from phase-diagram sweeps (#360 onward).
 # Per-cell summaries + the aggregator output are committed; .pt files
@@ -314,7 +368,6 @@ paper/**/*.synctex.gz
 paper/**/_archive/
 *.local.md
 /.voice/
-.loom/spawn-loop-state.json
 
 # Local experiment-run byproducts (never committed; only summary.json / cell_summary.json are tracked)
 experiments/p3_specialization/phase_diagram_ppo/**/config.json

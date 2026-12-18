@@ -24,33 +24,13 @@ WORKTREE_SH="$SCRIPTS_DIR/worktree.sh"
 MERGE_PR_SH="$SCRIPTS_DIR/merge-pr.sh"
 AGENT_DESTROY_SH="$SCRIPTS_DIR/agent-destroy.sh"
 
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-NC='\033[0m'
-
-TESTS_RUN=0
-TESTS_PASSED=0
-TESTS_FAILED=0
-
-pass() { TESTS_RUN=$((TESTS_RUN + 1)); TESTS_PASSED=$((TESTS_PASSED + 1)); echo -e "  ${GREEN}PASS${NC}: $1"; }
-fail() { TESTS_RUN=$((TESTS_RUN + 1)); TESTS_FAILED=$((TESTS_FAILED + 1)); echo -e "  ${RED}FAIL${NC}: $1"; }
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/assert.sh"
 
 assert_file_exists() {
     if [[ -f "$1" ]]; then
         pass "$2"
     else
         fail "$2 (expected file: $1)"
-    fi
-}
-
-assert_grep() {
-    local pattern="$1"
-    local file="$2"
-    local msg="$3"
-    if grep -qE "$pattern" "$file"; then
-        pass "$msg"
-    else
-        fail "$msg (pattern not found: $pattern in $file)"
     fi
 }
 
@@ -108,8 +88,12 @@ assert_grep 'LOOM_PRESERVE_WORKTREE' "$MERGE_PR_SH" \
     "merge-pr.sh references LOOM_PRESERVE_WORKTREE"
 assert_grep '\.loom-managed' "$MERGE_PR_SH" \
     "merge-pr.sh references .loom-managed sentinel"
-assert_grep 'refusing to remove.*user-owned' "$MERGE_PR_SH" \
-    "merge-pr.sh emits a refusal message for unmanaged worktrees"
+retired "the grep for the in-shell 'refusing to remove (user-owned)' text" \
+    "_remove_loom_worktree refuses an unmarked (no .loom-managed) worktree unless the caller opted in" \
+    "the sentinel check and its refusal message left merge-pr.sh in the #8191 remove-gate slice; they are Rust in loom-daemon/src/merge_pr/remove_gate.rs, so no grep of this file can pass" \
+    "loom-daemon/tests/merge_pr_remove_gate_differential.rs (frozen retired block vs the verb, sentinel=absent with allow=false and allow=true, message compared byte for byte) and an_unmarked_worktree_is_refused_unless_opted_in in src/merge_pr/remove_gate/tests.rs"
+assert_grep 'remove_gate::decide' "$SCRIPTS_DIR/../../loom-daemon/src/merge_pr/post_merge_cleanup.rs" \
+    "the post-merge cleanup (Rust, #8191 orchestrator slice 1) runs the sentinel/primary gate (remove_gate::decide) before any removal"
 
 # --- Test 3: agent-destroy.sh cleanup block enforces the same guards ---
 echo ""
