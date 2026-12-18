@@ -87,7 +87,9 @@
   "autonomous": {
     "roleRunner": {
       "enabled": true,
-      "onIdle": ["champion"]
+      "onIdle": [
+        "champion"
+      ]
     }
   }
 }
