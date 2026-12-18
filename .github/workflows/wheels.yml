@@ -105,6 +105,10 @@ jobs:
           # platform/arch.
           CIBW_BEFORE_ALL_LINUX: 'curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable'
           CIBW_ENVIRONMENT_LINUX: 'PATH="/root/.cargo/bin:$PATH" PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 RUSTC_WRAPPER='
+          # macOS: the Rust std library targets macOS 10.12+, so the x86_64
+          # wheel cannot carry cibuildwheel's default 10.9 tag (delocate
+          # rejects it). arm64 wheels are raised to 11.0 automatically.
+          CIBW_ENVIRONMENT_MACOS: 'MACOSX_DEPLOYMENT_TARGET=10.12 PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 RUSTC_WRAPPER='
           # Sanity test the produced wheel after install. ``--no-build-isolation``
           # not needed here — cibuildwheel installs the prebuilt wheel.
           CIBW_TEST_COMMAND: 'python -c "from bucket_brigade_core import BucketBrigade, Scenario; print(BucketBrigade, Scenario)"'
