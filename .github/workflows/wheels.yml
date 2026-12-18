@@ -62,12 +62,14 @@ jobs:
           # too much; not a release blocker per issue #404.
           - os: ubuntu-latest
             cibw_archs: aarch64
-          # macOS arm64 — Apple Silicon. ``macos-14`` is GitHub's M1 runner.
-          - os: macos-14
+          # macOS arm64 — Apple Silicon. ``macos-15`` replaces the retired
+          # ``macos-14`` image (issue #492).
+          - os: macos-15
             cibw_archs: arm64
-          # macOS x86_64 — Intel. ``macos-13`` is the last Intel runner image.
+          # macOS x86_64 — Intel. ``macos-15-intel`` replaces the retired
+          # ``macos-13`` image and is the last Intel runner image.
           # Optional per issue #404; keeping it for symmetry while it exists.
-          - os: macos-13
+          - os: macos-15-intel
             cibw_archs: x86_64
     steps:
       - uses: actions/checkout@v4
