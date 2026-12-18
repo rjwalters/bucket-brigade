@@ -83,5 +83,11 @@
       "enhancement",
       "documentation"
     ]
+  },
+  "autonomous": {
+    "roleRunner": {
+      "enabled": true,
+      "onIdle": ["champion"]
+    }
   }
 }
